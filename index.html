@@ -1264,7 +1264,7 @@
         });
       });
 
-      /* 7. CONCIERGE DE ESTILO IA (PROTOCOLO ESTRICTO DE JARDÍN — HACIENDA LA AURORA) */
+      /* 7. CONCIERGE DE ESTILO IA (PROTOCOLO ESTRICTO DE JARDÍN — LISTA NEGRA + LISTA BLANCA) */
       const styleQueryEl = document.getElementById('style-query');
       const styleResponseBox = document.getElementById('style-response-box');
       const styleBadge = document.getElementById('style-badge');
@@ -1300,30 +1300,30 @@
         if (!raw) return;
         const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-        const isMen = /\b(traje|smoking|esmoquin|saco|corbata|mono|pantalon|camisa|caballero|hombre|guayabera|chaleco)\b/.test(q);
+        const isMen = /\b(traje|smoking|esmoquin|frac|saco|corbata|mono|pantalon|camisa|caballero|hombre|guayabera|chaleco)\b/.test(q);
         const qWithoutMenWhiteShirt = isMen
           ? q.replace(/\bcamisa\s+(de\s+vestir\s+)?blanca\b/g, 'camisa_clasica')
           : q;
         const qCleanHair = q.replace(/\b(cabello|pelo)\s+corto\b/g, 'cabello_c');
 
-        // 1. Extravagancias, neones o disfraces (Caso C)
-        const hasExtravagant = /\b(lentejuela|lentejuelas|brillantina|diamantina|mil colores|multicolor|arcoiris|disfraz|payaso|superheroe|chistoso|gracioso|neon|fluorescente|fosforescente|fosfo|metalico|espejo|espectaculo|animal print|leopardo|cebra|tigre|estoperoles)\b/.test(q);
+        // 1. Extravagancias, botargas, disfraces, pijamas o bromas (Caso C inmediato)
+        const hasExtravagant = /\b(botarga|simi|disfraz|disfrazado|pijama|piyama|bata|bikini|traje de bano|banador|toga|armadura|astronauta|dinosaurio|payaso|superheroe|batman|spiderman|unicornio|mago|pirata|vaquero|charro|mariachi|jersey|futbol|chamarra|poncho|cobija|desnudo|encuerado|lentejuela|lentejuelas|brillantina|diamantina|mil colores|multicolor|arcoiris|chistoso|gracioso|neon|fluorescente|fosforescente|fosfo|metalico|espejo|espectaculo|animal print|leopardo|cebra|tigre|estoperoles)\b/.test(q);
         if (hasExtravagant) {
           const wantsGreen = /\bverde\b/.test(q);
           const rec = isMen
             ? (wantsGreen
                 ? 'Si deseas incorporar un acento verde, opta por un traje formal oscuro (azul marino o negro) con corbata de seda en verde esmeralda.'
                 : 'Te proponemos un traje sastre formal oscuro (azul marino profundo, negro o gris oxford) con camisa blanca y corbata de seda sobria.')
-            : 'Te sugerimos un vestido largo de caída fluida (seda, gasa o crepé) en verde esmeralda, azul zafiro, olivo o negro con joyería fina en oro viejo.';
+            : 'Para caballeros sugerimos Traje Formal Oscuro (negro, azul marino o gris oxford) y para damas un vestido largo fluido en tonos sobrios (esmeralda, olivo, azul marino o negro).';
           return setVerdict(
             'reject',
             'Sugerencia de Reconsideración — Fuera de Protocolo',
-            'Las lentejuelas completas, tonos neón o combinaciones estridentes rompen la sobriedad y elegancia natural del jardín de Hacienda La Aurora.',
+            'Aunque celebramos el buen humor y la originalidad, botargas, disfraces, lentejuelas completas o prendas estridentes rompen por completo la sobriedad del jardín de Hacienda La Aurora.',
             rec
           );
         }
 
-        // 2. Colores Estrictamente Prohibidos de la invitación: Rojo, Blanco y Beige (Caso C)
+        // 2. Colores Estrictamente Prohibidos: Rojo, Blanco y Beige (Caso C)
         const hasRed = /\b(rojo|roja|carmesi|carmin|escarlata|rubi|guinda|tinto|vino|borgona|burgundy|cereza|bermellon)\b/.test(q);
         const hasWhite = /\b(blanco|blanca|marfil|ivory|hueso|perla|off white|niveo|alabastro)\b/.test(qWithoutMenWhiteShirt);
         const hasBeige = /\b(beige|crema|arena|champan|champagne|nude|crudo|camel claro|mantequilla|vainilla)\b/.test(q);
@@ -1343,7 +1343,7 @@
           );
         }
 
-        // 3. Vestidos cortos / arriba de la rodilla / cóctel (Caso C específico para damas)
+        // 3. Vestidos cortos / arriba de la rodilla / cóctel (Caso C)
         const hasShortDress = !isMen && /\b(arriba de la rodilla|encima de la rodilla|sobre la rodilla|por encima de la rodilla|corto|corta|cortito|cortita|mini|minifalda|coctel|playero|de playa)\b/.test(qCleanHair);
         if (hasShortDress) {
           return setVerdict(
@@ -1355,7 +1355,7 @@
         }
 
         // 4. Prendas informales o vetadas (Caso C)
-        const hasInformal = /\b(jeans|mezclilla|tenis|sneakers|converse|vans|jordan|deportivo|short|bermuda|playera|camiseta|polo|guayabera|manga corta|sin saco|sin corbata|bota vaquera|botas vaqueras|chancla|huarache|crocs|sandalia de playa|casual|informal|sudadera|hoodie|gorra|leggings|hawaiana)\b/.test(q);
+        const hasInformal = /\b(jeans|mezclilla|tenis|sneakers|converse|vans|jordan|deportivo|short|bermuda|playera|camiseta|polo|guayabera|manga corta|sin saco|sin corbata|bota vaquera|botas vaqueras|chancla|huarache|crocs|sandalia de playa|casual|informal|sudadera|hoodie|gorra|leggings|mallas|hawaiana)\b/.test(q);
         if (hasInformal) {
           const rec = isMen
             ? 'Reemplaza por un traje sastre completo en tono oscuro (azul marino, negro o gris oxford), camisa de manga larga, corbata o moño y zapato de vestir en piel.'
@@ -1368,7 +1368,19 @@
           );
         }
 
-        // 5. Caso B: Aprobado con Observaciones
+        // 5. LISTA BLANCA OBLIGATORIA: Solo aprobar si realmente menciona una prenda formal reconocible
+        const hasRecognizedWomenGarment = /\b(vestido|jumpsuit|palazzo|enterizo|conjunto de gala|falda larga|vestimenta formal|gala|blusa de seda)\b/.test(q);
+        const hasRecognizedMenGarment = /\b(traje|smoking|esmoquin|frac|traje sastre)\b/.test(q);
+        if (!hasRecognizedWomenGarment && !hasRecognizedMenGarment) {
+          return setVerdict(
+            'observe',
+            'Detalle Insuficiente — Especificar Prenda',
+            'No identificamos una prenda de etiqueta formal en tu descripción. Recuerda que la recepción en el jardín de Hacienda La Aurora requiere vestimenta estrictamente formal.',
+            'Por favor indícanos prenda y color (ej. "Vestido largo verde olivo de gasa" para damas, o "Traje formal oscuro azul marino con camisa blanca" para caballeros).'
+          );
+        }
+
+        // 6. Caso B: Aprobado con Observaciones
         const menLightSuit = isMen && /\b(gris claro|azul cielo|azul claro|celeste|cafe claro|caqui|kaki|lino|verde claro|claro|rosa|amarillo|naranja)\b/.test(q);
         if (menLightSuit) {
           return setVerdict(
@@ -1414,8 +1426,8 @@
           );
         }
 
-        // 6. Caso A: Aprobado con Distinción
-        if (isMen) {
+        // 7. Caso A: Aprobado con Distinción (solo tras pasar lista negra + lista blanca)
+        if (hasRecognizedMenGarment) {
           return setVerdict(
             'approved',
             'Aprobado con Distinción',
