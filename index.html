@@ -1304,9 +1304,10 @@
         const qWithoutMenWhiteShirt = isMen
           ? q.replace(/\bcamisa\s+(de\s+vestir\s+)?blanca\b/g, 'camisa_clasica')
           : q;
+        const qCleanHair = q.replace(/\b(cabello|pelo)\s+corto\b/g, 'cabello_c');
 
         // 1. Extravagancias, neones o disfraces (Caso C)
-        const hasExtravagant = /\b(lentejuela|lentejuelas|brillantina|diamantina|mil colores|multicolor|arcoiris|disfraz|payaso|superheroe|chistoso|neon|fluorescente|fosforescente|metalico espejo|espectaculo|animal print|leopardo|cebra|fosfo)\b/.test(q);
+        const hasExtravagant = /\b(lentejuela|lentejuelas|brillantina|diamantina|mil colores|multicolor|arcoiris|disfraz|payaso|superheroe|chistoso|gracioso|neon|fluorescente|fosforescente|fosfo|metalico|espejo|espectaculo|animal print|leopardo|cebra|tigre|estoperoles)\b/.test(q);
         if (hasExtravagant) {
           const wantsGreen = /\bverde\b/.test(q);
           const rec = isMen
@@ -1325,7 +1326,7 @@
         // 2. Colores Estrictamente Prohibidos de la invitación: Rojo, Blanco y Beige (Caso C)
         const hasRed = /\b(rojo|roja|carmesi|carmin|escarlata|rubi|guinda|tinto|vino|borgona|burgundy|cereza|bermellon)\b/.test(q);
         const hasWhite = /\b(blanco|blanca|marfil|ivory|hueso|perla|off white|niveo|alabastro)\b/.test(qWithoutMenWhiteShirt);
-        const hasBeige = /\b(beige|crema|arena|champan|champagne|nude|crudo|camel claro|mantequilla)\b/.test(q);
+        const hasBeige = /\b(beige|crema|arena|champan|champagne|nude|crudo|camel claro|mantequilla|vainilla)\b/.test(q);
         if (hasRed || hasWhite || hasBeige) {
           const forbidden = [];
           if (hasRed) forbidden.push('rojo (y tonos rojizos/vino)');
@@ -1342,8 +1343,19 @@
           );
         }
 
-        // 3. Prendas informales o vetadas (Caso C)
-        const hasInformal = /\b(jeans|mezclilla|tenis|sneakers|short|bermuda|playera|camiseta|polo|guayabera|manga corta|bota vaquera|botas vaqueras|chancla|sandalia de playa|vestido corto|mini|minifalda|casual|sudadera|hoodie|gorra)\b/.test(q);
+        // 3. Vestidos cortos / arriba de la rodilla / cóctel (Caso C específico para damas)
+        const hasShortDress = !isMen && /\b(arriba de la rodilla|encima de la rodilla|sobre la rodilla|por encima de la rodilla|corto|corta|cortito|cortita|mini|minifalda|coctel|playero|de playa)\b/.test(qCleanHair);
+        if (hasShortDress) {
+          return setVerdict(
+            'reject',
+            'Sugerencia de Reconsideración — Fuera de Protocolo',
+            'Aunque el color puede armonizar con el entorno, un vestido corto o por arriba de la rodilla resulta demasiado informal para la etiqueta formal de Hacienda La Aurora.',
+            'Conserva esa gama de color si te favorece, pero elige un vestido largo hasta el tobillo o piso en gasa, seda o crepé, con tacón ancho ideal para el jardín.'
+          );
+        }
+
+        // 4. Prendas informales o vetadas (Caso C)
+        const hasInformal = /\b(jeans|mezclilla|tenis|sneakers|converse|vans|jordan|deportivo|short|bermuda|playera|camiseta|polo|guayabera|manga corta|sin saco|sin corbata|bota vaquera|botas vaqueras|chancla|huarache|crocs|sandalia de playa|casual|informal|sudadera|hoodie|gorra|leggings|hawaiana)\b/.test(q);
         if (hasInformal) {
           const rec = isMen
             ? 'Reemplaza por un traje sastre completo en tono oscuro (azul marino, negro o gris oxford), camisa de manga larga, corbata o moño y zapato de vestir en piel.'
@@ -1356,8 +1368,8 @@
           );
         }
 
-        // 4. Caso B: Aprobado con Observaciones
-        const menLightSuit = isMen && /\b(gris claro|azul cielo|azul claro|celeste|cafe claro|caqui|kaki|lino claro|verde claro|claro)\b/.test(q);
+        // 5. Caso B: Aprobado con Observaciones
+        const menLightSuit = isMen && /\b(gris claro|azul cielo|azul claro|celeste|cafe claro|caqui|kaki|lino|verde claro|claro|rosa|amarillo|naranja)\b/.test(q);
         if (menLightSuit) {
           return setVerdict(
             'observe',
@@ -1367,7 +1379,7 @@
           );
         }
 
-        const isMidi = /\b(midi|media pierna|a la rodilla)\b/.test(q);
+        const isMidi = /\b(midi|media pierna|a la rodilla|debajo de la rodilla|abajo de la rodilla|tres cuartos)\b/.test(q);
         if (isMidi) {
           return setVerdict(
             'observe',
@@ -1402,7 +1414,7 @@
           );
         }
 
-        // 5. Caso A: Aprobado con Distinción
+        // 6. Caso A: Aprobado con Distinción
         if (isMen) {
           return setVerdict(
             'approved',
