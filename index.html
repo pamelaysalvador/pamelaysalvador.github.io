@@ -916,25 +916,30 @@
       </div>
 
       <div class="flex flex-wrap gap-1.5 justify-center mb-3">
-        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Vestido largo verde esmeralda con sandalias doradas">Verde esmeralda</button>
-        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Vestido largo color beige champán">Vestido beige</button>
-        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Traje azul marino oscuro con corbata de seda">Traje azul marino</button>
+        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Vestido largo verde esmeralda de gasa con tacón ancho dorado">Vestido esmeralda</button>
+        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Traje azul marino oscuro con camisa blanca y corbata de seda">Traje oscuro</button>
+        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Vestido largo color beige con encaje">Vestido beige</button>
       </div>
 
-      <textarea id="style-query" rows="3" placeholder="Ej: Vestido largo color verde esmeralda con sandalias doradas..."
+      <textarea id="style-query" rows="3" placeholder="Ej: Vestido largo verde esmeralda con tacón de aguja, o traje gris oxford con camisa blanca..."
                 class="w-full p-3.5 rounded-2xl bg-[#faf8f4] border border-[#ddd5c9] font-serif-editorial italic text-base mb-4 focus:outline-none focus:border-[#b8a164] resize-none"></textarea>
 
       <button type="button" id="check-style-btn"
               class="w-full py-3.5 rounded-full text-white font-sans-clean text-[10px] tracking-[0.25em] uppercase flex items-center justify-center gap-2 transition-opacity hover:opacity-95"
               style="background-color: var(--olive);">
-        Verificar Protocolo
+        Consultar al Concierge
       </button>
 
-      <div id="style-response-box" class="hidden mt-4 p-4 rounded-2xl border bg-[#faf8f4]" style="border-color: rgba(184, 161, 100, 0.55);">
-        <div class="flex items-center gap-2 mb-1.5">
-          <span id="style-badge" class="font-sans-clean text-[9px] tracking-widest uppercase px-2.5 py-0.5 rounded-full font-semibold"></span>
+      <div id="style-response-box" class="hidden mt-4 p-4 rounded-2xl border bg-[#faf8f4] text-left space-y-2.5" style="border-color: rgba(184, 161, 100, 0.55);">
+        <div class="flex items-center gap-2">
+          <span id="style-badge" class="font-sans-clean text-[9px] tracking-widest uppercase px-2.5 py-1 rounded-full font-semibold"></span>
         </div>
-        <p id="style-response-text" class="font-serif-editorial italic text-base text-stone-800 leading-relaxed"></p>
+        <div class="text-sm leading-relaxed text-stone-800 space-y-2">
+          <p><span class="font-sans-clean text-[9px] tracking-widest uppercase font-semibold block" style="color: var(--olive);">Análisis del Concierge</span>
+             <span id="style-analysis-text" class="font-serif-editorial italic text-base"></span></p>
+          <p class="pt-2 border-t" style="border-color: rgba(166, 146, 125, 0.22);"><span class="font-sans-clean text-[9px] tracking-widest uppercase font-semibold block" style="color: var(--stone);">Recomendación</span>
+             <span id="style-rec-text" class="font-serif-editorial text-base text-stone-700"></span></p>
+        </div>
       </div>
     </div>
   </div>
@@ -1259,11 +1264,12 @@
         });
       });
 
-      /* 7. CONCIERGE DE ESTILO IA */
+      /* 7. CONCIERGE DE ESTILO IA (PROTOCOLO ESTRICTO DE JARDÍN — HACIENDA LA AURORA) */
       const styleQueryEl = document.getElementById('style-query');
       const styleResponseBox = document.getElementById('style-response-box');
       const styleBadge = document.getElementById('style-badge');
-      const styleResponseText = document.getElementById('style-response-text');
+      const styleAnalysisText = document.getElementById('style-analysis-text');
+      const styleRecText = document.getElementById('style-rec-text');
 
       document.querySelectorAll('.style-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
@@ -1272,49 +1278,146 @@
         });
       });
 
+      function setVerdict(type, badgeLabel, analysis, rec) {
+        styleResponseBox.classList.remove('hidden');
+        styleBadge.textContent = badgeLabel;
+        if (type === 'approved') {
+          styleBadge.style.backgroundColor = '#e9efe6';
+          styleBadge.style.color = '#3b4a30';
+        } else if (type === 'observe') {
+          styleBadge.style.backgroundColor = '#f7efe0';
+          styleBadge.style.color = '#7a5a18';
+        } else {
+          styleBadge.style.backgroundColor = '#f9e6e6';
+          styleBadge.style.color = '#8b2627';
+        }
+        styleAnalysisText.textContent = analysis;
+        styleRecText.textContent = rec;
+      }
+
       function evaluateStyle() {
         const raw = styleQueryEl.value.trim();
         if (!raw) return;
         const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-        const hasRed = /\b(rojo|roja|carmesi|carmin|escarlata|rubi|guinda|tinto|vino|borgona|burgundy)\b/.test(q);
-        const hasWhite = /\b(blanco|blanca|marfil|ivory|hueso|perla|off white|niveo)\b/.test(q);
-        const hasBeige = /\b(beige|crema|arena|champan|champagne|nude|camel claro|taupe claro|crudo)\b/.test(q);
-        const isCasual = /\b(jeans|mezclilla|tenis|sneakers|short|playera|polo|sandalia de playa|vestido corto|mini|minifalda|casual)\b/.test(q);
-        const isMen = /\b(traje|smoking|esmoquin|saco|corbata|mono|pantalon|camisa|caballero)\b/.test(q);
+        const isMen = /\b(traje|smoking|esmoquin|saco|corbata|mono|pantalon|camisa|caballero|hombre|guayabera|chaleco)\b/.test(q);
+        const qWithoutMenWhiteShirt = isMen
+          ? q.replace(/\bcamisa\s+(de\s+vestir\s+)?blanca\b/g, 'camisa_clasica')
+          : q;
 
-        styleResponseBox.classList.remove('hidden');
+        // 1. Extravagancias, neones o disfraces (Caso C)
+        const hasExtravagant = /\b(lentejuela|lentejuelas|brillantina|diamantina|mil colores|multicolor|arcoiris|disfraz|payaso|superheroe|chistoso|neon|fluorescente|fosforescente|metalico espejo|espectaculo|animal print|leopardo|cebra|fosfo)\b/.test(q);
+        if (hasExtravagant) {
+          const wantsGreen = /\bverde\b/.test(q);
+          const rec = isMen
+            ? (wantsGreen
+                ? 'Si deseas incorporar un acento verde, opta por un traje formal oscuro (azul marino o negro) con corbata de seda en verde esmeralda.'
+                : 'Te proponemos un traje sastre formal oscuro (azul marino profundo, negro o gris oxford) con camisa blanca y corbata de seda sobria.')
+            : 'Te sugerimos un vestido largo de caída fluida (seda, gasa o crepé) en verde esmeralda, azul zafiro, olivo o negro con joyería fina en oro viejo.';
+          return setVerdict(
+            'reject',
+            'Sugerencia de Reconsideración — Fuera de Protocolo',
+            'Las lentejuelas completas, tonos neón o combinaciones estridentes rompen la sobriedad y elegancia natural del jardín de Hacienda La Aurora.',
+            rec
+          );
+        }
 
+        // 2. Colores Estrictamente Prohibidos de la invitación: Rojo, Blanco y Beige (Caso C)
+        const hasRed = /\b(rojo|roja|carmesi|carmin|escarlata|rubi|guinda|tinto|vino|borgona|burgundy|cereza|bermellon)\b/.test(q);
+        const hasWhite = /\b(blanco|blanca|marfil|ivory|hueso|perla|off white|niveo|alabastro)\b/.test(qWithoutMenWhiteShirt);
+        const hasBeige = /\b(beige|crema|arena|champan|champagne|nude|crudo|camel claro|mantequilla)\b/.test(q);
         if (hasRed || hasWhite || hasBeige) {
           const forbidden = [];
-          if (hasRed) forbidden.push('rojo/vino');
+          if (hasRed) forbidden.push('rojo (y tonos rojizos/vino)');
           if (hasWhite) forbidden.push('blanco/marfil');
           if (hasBeige) forbidden.push('beige/crema');
-
-          styleBadge.textContent = 'Atención al Protocolo';
-          styleBadge.style.backgroundColor = '#f9e6e6';
-          styleBadge.style.color = '#8b2627';
-          styleResponseText.textContent =
-            `Estimado invitado, le sugerimos gentilmente elegir otro tono, ya que el ${forbidden.join(' y ')} forma parte de los colores reservados para preservar el protagonismo de la novia y la armonía de Hacienda La Aurora. Le sentaría de maravilla optar por verde esmeralda, azul marino, olivo profundo o negro clásico con accesorios dorados.`;
-        } else if (isCasual) {
-          styleBadge.textContent = 'Ajuste de Etiqueta';
-          styleBadge.style.backgroundColor = '#f6efe0';
-          styleBadge.style.color = '#7a5d1f';
-          styleResponseText.textContent =
-            'Para una recepción de gala en Hacienda La Aurora, el código es estrictamente Formal. Le recomendamos elevar su atuendo con vestido largo de noche (para damas) o traje formal oscuro con zapato de vestir (para caballeros), manteniendo la sofisticación de la velada.';
-        } else if (isMen) {
-          styleBadge.textContent = 'Aprobado con Distinción';
-          styleBadge.style.backgroundColor = '#e9efe6';
-          styleBadge.style.color = '#3b4a30';
-          styleResponseText.textContent =
-            '¡Una elección impecable y sumamente distinguida! Su atuendo cumple a la perfección con la etiqueta formal de la celebración. Un pañuelo discreto de seda o mancuernillas en oro viejo serán el complemento ideal para el entorno nocturno de Hacienda La Aurora.';
-        } else {
-          styleBadge.textContent = 'Aprobado con Distinción';
-          styleBadge.style.backgroundColor = '#e9efe6';
-          styleBadge.style.color = '#3b4a30';
-          styleResponseText.textContent =
-            '¡Su elección es sumamente elegante y armoniza maravillosamente con la paleta natural de Pamela & Salvador! Cumple por completo con el código formal y respeta los tonos reservados. Sugerimos complementarlo con joyería delicada en oro viejo o un chal ligero para la noche en Tlaquepaque.';
+          const rec = isMen
+            ? 'Para caballeros el código solicita Traje Formal Oscuro: elige negro, azul marino profundo o gris oxford con camisa blanca y calzado formal de piel.'
+            : 'Te sugerimos virar hacia verde esmeralda, verde olivo, azul marino, ciruela profundo o negro, acompañado de tacón ancho cómodo para el jardín.';
+          return setVerdict(
+            'reject',
+            'Sugerencia de Reconsideración — Fuera de Protocolo',
+            `El tono ${forbidden.join(' y ')} está estrictamente reservado en esta celebración para resguardar el protagonismo de la novia y la armonía visual en fotografía.`,
+            rec
+          );
         }
+
+        // 3. Prendas informales o vetadas (Caso C)
+        const hasInformal = /\b(jeans|mezclilla|tenis|sneakers|short|bermuda|playera|camiseta|polo|guayabera|manga corta|bota vaquera|botas vaqueras|chancla|sandalia de playa|vestido corto|mini|minifalda|casual|sudadera|hoodie|gorra)\b/.test(q);
+        if (hasInformal) {
+          const rec = isMen
+            ? 'Reemplaza por un traje sastre completo en tono oscuro (azul marino, negro o gris oxford), camisa de manga larga, corbata o moño y zapato de vestir en piel.'
+            : 'Te recomendamos un vestido largo hasta el tobillo o piso en gasa, seda o crepé, con sandalias de tacón bloque o plataforma elegante para el jardín.';
+          return setVerdict(
+            'reject',
+            'Sugerencia de Reconsideración — Fuera de Protocolo',
+            'Estas prendas resultan demasiado informales para una recepción formal en el jardín de Hacienda La Aurora, donde se busca una etiqueta refinada de tarde-noche.',
+            rec
+          );
+        }
+
+        // 4. Caso B: Aprobado con Observaciones
+        const menLightSuit = isMen && /\b(gris claro|azul cielo|azul claro|celeste|cafe claro|caqui|kaki|lino claro|verde claro|claro)\b/.test(q);
+        if (menLightSuit) {
+          return setVerdict(
+            'observe',
+            'Aprobado con Observaciones',
+            'El corte de traje es correcto, pero un tono claro resulta muy diurno frente al protocolo de Traje Formal Oscuro que evoluciona hacia la noche en la hacienda.',
+            'Te sugerimos optar por azul marino profundo, gris oxford o negro con camisa blanca y pañuelo de seda discreto.'
+          );
+        }
+
+        const isMidi = /\b(midi|media pierna|a la rodilla)\b/.test(q);
+        if (isMidi) {
+          return setVerdict(
+            'observe',
+            'Aprobado con Observaciones',
+            'El color y la intención son sobrios, aunque para una boda formal en Hacienda La Aurora el largo ideal es hasta el tobillo o el piso.',
+            'Si puedes elegir un vestido largo fluido, lograrás mayor presencia; de mantener el midi, elévalo con sandalias de tacón ancho y joyería fina en oro viejo.'
+          );
+        }
+
+        const isStiletto = /\b(aguja|stiletto|tacon delgado|tacon fino)\b/.test(q);
+        if (isStiletto) {
+          return setVerdict(
+            'observe',
+            'Aprobado con Observaciones',
+            'Tu vestimenta cumple con la etiqueta formal, pero al celebrarse la recepción en el jardín de Hacienda La Aurora, un tacón de aguja puede enterrarse en el pasto.',
+            'Te recomendamos cambiar a tacón ancho/bloque, plataforma elegante o llevar protectores transparentes de tacón, además de una pashmina ligera para la noche.'
+          );
+        }
+
+        const isHeavyOrPale = /\b(terciopelo|lana gruesa|pastel|rosa palido|amarillo pastel|celeste palido|lila muy claro)\b/.test(q);
+        if (isHeavyOrPale) {
+          const isPale = /\b(pastel|palido|muy claro)\b/.test(q);
+          return setVerdict(
+            'observe',
+            'Aprobado con Observaciones',
+            isPale
+              ? 'Los tonos pastel muy pálidos corren el riesgo de verse casi blancos bajo el sol de las 5:00 PM o el flash nocturno.'
+              : 'La recepción inicia a las 5:00 PM en jardín, por lo que una tela muy gruesa puede resultar calurosa durante las primeras horas.',
+            isPale
+              ? 'Te sugerimos subir un punto la intensidad hacia verde olivo, esmeralda, azul zafiro o ciruela oscuro.'
+              : 'Te recomendamos una tela con caída más fresca (gasa, seda o crepé) y llevar un chal ligero para cuando refresque por la noche.'
+          );
+        }
+
+        // 5. Caso A: Aprobado con Distinción
+        if (isMen) {
+          return setVerdict(
+            'approved',
+            'Aprobado con Distinción',
+            'Elección impecable y sobria. Armoniza por completo con el protocolo de Traje Formal Oscuro y la atmósfera de tarde-noche en el jardín de Hacienda La Aurora.',
+            'Complementa con calzado formal de piel bien lustrado, camisa de manga larga nítida y un pañuelo de bolsillo en seda o mancuernillas en oro viejo.'
+          );
+        }
+
+        return setVerdict(
+          'approved',
+          'Aprobado con Distinción',
+          'Tu propuesta es refinada, respeta los tonos reservados y dialoga maravillosamente con la paleta natural y la arquitectura en jardín de Hacienda La Aurora.',
+          'Sugerimos acompañarlo con tacón ancho o plataforma elegante (ideal para el pasto), joyería delicada en oro viejo y una pashmina ligera para el fresco de la noche.'
+        );
       }
 
       document.getElementById('check-style-btn').addEventListener('click', evaluateStyle);
