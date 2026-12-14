@@ -716,7 +716,7 @@
             </div>
           </div>
 
-          <!-- Protocolo No Niños + Concierge IA -->
+          <!-- Protocolo No Niños -->
           <div class="reveal reveal-right h-full flex flex-col justify-between gap-6" style="transition-delay: 180ms;">
             <div class="flex-1 p-6 sm:p-7 rounded-3xl border flex flex-col items-center justify-center" style="background-color: var(--ebony-soft); border-color: rgba(184, 161, 100, 0.28);">
               <p class="font-sans-clean text-[9px] tracking-[0.38em] uppercase mb-3" style="color: var(--stone);">
@@ -729,15 +729,6 @@
                 Amamos a sus pequeños, pero este evento ha sido planeado exclusivamente para adultos. Agradecemos su comprensión.
               </p>
             </div>
-
-            <button type="button" id="open-concierge-btn"
-                    class="btn-luxury w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border font-sans-clean text-[10px] tracking-[0.24em] uppercase"
-                    style="border-color: var(--gold); color: var(--gold-light); background-color: rgba(184, 161, 100, 0.12);">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-              </svg>
-              Consultar Concierge de Estilo IA
-            </button>
           </div>
         </div>
       </div>
@@ -896,52 +887,6 @@
     </footer>
   </main>
 
-  <!-- =========================================================================
-       MODAL 1: CONCIERGE DE ESTILO IA
-       ========================================================================= -->
-  <div id="modal-concierge" class="modal-backdrop fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="modal-card bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl border max-h-[90vh] overflow-y-auto" style="border-color: var(--gold);">
-      <button type="button" data-close-modal="modal-concierge" aria-label="Cerrar"
-              class="absolute top-5 right-5 text-stone-400 hover:text-stone-800 p-1">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-      <div class="text-center mb-5">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8a164" stroke-width="1.5" class="mx-auto mb-2">
-          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-        </svg>
-        <h3 class="font-script text-4xl" style="color: var(--olive);">Concierge de Estilo</h3>
-        <p class="font-serif-editorial italic text-sm text-stone-500 mt-1 leading-relaxed">
-          Describe el atuendo que planeas usar y verificaremos que armonice con la etiqueta formal y los colores permitidos.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-1.5 justify-center mb-3">
-        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Vestido largo verde esmeralda de gasa con tacón ancho dorado">Vestido esmeralda</button>
-        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Traje azul marino oscuro con camisa blanca y corbata de seda">Traje oscuro</button>
-        <button type="button" class="style-chip font-sans-clean text-[9px] px-2.5 py-1 rounded-full border border-[#d6cdc1] text-[#4d533c] hover:bg-[#f5f1ea]" data-query="Vestido largo color beige con encaje">Vestido beige</button>
-      </div>
-
-      <textarea id="style-query" rows="3" placeholder="Ej: Vestido largo verde esmeralda con tacón de aguja, o traje gris oxford con camisa blanca..."
-                class="w-full p-3.5 rounded-2xl bg-[#faf8f4] border border-[#ddd5c9] font-serif-editorial italic text-base mb-4 focus:outline-none focus:border-[#b8a164] resize-none"></textarea>
-
-      <button type="button" id="check-style-btn"
-              class="w-full py-3.5 rounded-full text-white font-sans-clean text-[10px] tracking-[0.25em] uppercase flex items-center justify-center gap-2 transition-opacity hover:opacity-95"
-              style="background-color: var(--olive);">
-        Consultar al Concierge
-      </button>
-
-      <div id="style-response-box" class="hidden mt-4 p-4 rounded-2xl border bg-[#faf8f4] text-left space-y-2.5" style="border-color: rgba(184, 161, 100, 0.55);">
-        <div class="flex items-center gap-2">
-          <span id="style-badge" class="font-sans-clean text-[9px] tracking-widest uppercase px-2.5 py-1 rounded-full font-semibold"></span>
-        </div>
-        <div class="text-sm leading-relaxed text-stone-800 space-y-2">
-          <p><span class="font-sans-clean text-[9px] tracking-widest uppercase font-semibold block" style="color: var(--olive);">Análisis del Concierge</span>
-             <span id="style-analysis-text" class="font-serif-editorial italic text-base"></span></p>
-          <p class="pt-2 border-t" style="border-color: rgba(166, 146, 125, 0.22);"><span class="font-sans-clean text-[9px] tracking-widest uppercase font-semibold block" style="color: var(--stone);">Recomendación</span>
-             <span id="style-rec-text" class="font-serif-editorial text-base text-stone-700"></span></p>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- =========================================================================
@@ -1247,7 +1192,6 @@
       function openModal(id) { document.getElementById(id).classList.add('open'); }
       function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-      document.getElementById('open-concierge-btn').addEventListener('click', () => openModal('modal-concierge'));
       document.getElementById('open-bank-btn').addEventListener('click', () => openModal('modal-bank'));
       document.getElementById('open-rsvp-btn').addEventListener('click', () => {
         document.getElementById('rsvp-form').classList.remove('hidden');
@@ -1263,188 +1207,6 @@
           if (e.target === backdrop) backdrop.classList.remove('open');
         });
       });
-
-      /* 7. CONCIERGE DE ESTILO IA (PROTOCOLO ESTRICTO DE JARDÍN — LISTA NEGRA + LISTA BLANCA) */
-      const styleQueryEl = document.getElementById('style-query');
-      const styleResponseBox = document.getElementById('style-response-box');
-      const styleBadge = document.getElementById('style-badge');
-      const styleAnalysisText = document.getElementById('style-analysis-text');
-      const styleRecText = document.getElementById('style-rec-text');
-
-      document.querySelectorAll('.style-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          styleQueryEl.value = chip.getAttribute('data-query');
-          evaluateStyle();
-        });
-      });
-
-      function setVerdict(type, badgeLabel, analysis, rec) {
-        styleResponseBox.classList.remove('hidden');
-        styleBadge.textContent = badgeLabel;
-        if (type === 'approved') {
-          styleBadge.style.backgroundColor = '#e9efe6';
-          styleBadge.style.color = '#3b4a30';
-        } else if (type === 'observe') {
-          styleBadge.style.backgroundColor = '#f7efe0';
-          styleBadge.style.color = '#7a5a18';
-        } else {
-          styleBadge.style.backgroundColor = '#f9e6e6';
-          styleBadge.style.color = '#8b2627';
-        }
-        styleAnalysisText.textContent = analysis;
-        styleRecText.textContent = rec;
-      }
-
-      function evaluateStyle() {
-        const raw = styleQueryEl.value.trim();
-        if (!raw) return;
-        const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-        const isMen = /\b(traje|smoking|esmoquin|frac|saco|corbata|mono|pantalon|camisa|caballero|hombre|guayabera|chaleco)\b/.test(q);
-        const qWithoutMenWhiteShirt = isMen
-          ? q.replace(/\bcamisa\s+(de\s+vestir\s+)?blanca\b/g, 'camisa_clasica')
-          : q;
-        const qCleanHair = q.replace(/\b(cabello|pelo)\s+corto\b/g, 'cabello_c');
-
-        // 1. Extravagancias, botargas, disfraces, pijamas o bromas (Caso C inmediato)
-        const hasExtravagant = /\b(botarga|simi|disfraz|disfrazado|pijama|piyama|bata|bikini|traje de bano|banador|toga|armadura|astronauta|dinosaurio|payaso|superheroe|batman|spiderman|unicornio|mago|pirata|vaquero|charro|mariachi|jersey|futbol|chamarra|poncho|cobija|desnudo|encuerado|lentejuela|lentejuelas|brillantina|diamantina|mil colores|multicolor|arcoiris|chistoso|gracioso|neon|fluorescente|fosforescente|fosfo|metalico|espejo|espectaculo|animal print|leopardo|cebra|tigre|estoperoles)\b/.test(q);
-        if (hasExtravagant) {
-          const wantsGreen = /\bverde\b/.test(q);
-          const rec = isMen
-            ? (wantsGreen
-                ? 'Si deseas incorporar un acento verde, opta por un traje formal oscuro (azul marino o negro) con corbata de seda en verde esmeralda.'
-                : 'Te proponemos un traje sastre formal oscuro (azul marino profundo, negro o gris oxford) con camisa blanca y corbata de seda sobria.')
-            : 'Para caballeros sugerimos Traje Formal Oscuro (negro, azul marino o gris oxford) y para damas un vestido largo fluido en tonos sobrios (esmeralda, olivo, azul marino o negro).';
-          return setVerdict(
-            'reject',
-            'Sugerencia de Reconsideración — Fuera de Protocolo',
-            'Aunque celebramos el buen humor y la originalidad, botargas, disfraces, lentejuelas completas o prendas estridentes rompen por completo la sobriedad del jardín de Hacienda La Aurora.',
-            rec
-          );
-        }
-
-        // 2. Colores Estrictamente Prohibidos: Rojo, Blanco y Beige (Caso C)
-        const hasRed = /\b(rojo|roja|carmesi|carmin|escarlata|rubi|guinda|tinto|vino|borgona|burgundy|cereza|bermellon)\b/.test(q);
-        const hasWhite = /\b(blanco|blanca|marfil|ivory|hueso|perla|off white|niveo|alabastro)\b/.test(qWithoutMenWhiteShirt);
-        const hasBeige = /\b(beige|crema|arena|champan|champagne|nude|crudo|camel claro|mantequilla|vainilla)\b/.test(q);
-        if (hasRed || hasWhite || hasBeige) {
-          const forbidden = [];
-          if (hasRed) forbidden.push('rojo (y tonos rojizos/vino)');
-          if (hasWhite) forbidden.push('blanco/marfil');
-          if (hasBeige) forbidden.push('beige/crema');
-          const rec = isMen
-            ? 'Para caballeros el código solicita Traje Formal Oscuro: elige negro, azul marino profundo o gris oxford con camisa blanca y calzado formal de piel.'
-            : 'Te sugerimos virar hacia verde esmeralda, verde olivo, azul marino, ciruela profundo o negro, acompañado de tacón ancho cómodo para el jardín.';
-          return setVerdict(
-            'reject',
-            'Sugerencia de Reconsideración — Fuera de Protocolo',
-            `El tono ${forbidden.join(' y ')} está estrictamente reservado en esta celebración para resguardar el protagonismo de la novia y la armonía visual en fotografía.`,
-            rec
-          );
-        }
-
-        // 3. Vestidos cortos / arriba de la rodilla / cóctel (Caso C)
-        const hasShortDress = !isMen && /\b(arriba de la rodilla|encima de la rodilla|sobre la rodilla|por encima de la rodilla|corto|corta|cortito|cortita|mini|minifalda|coctel|playero|de playa)\b/.test(qCleanHair);
-        if (hasShortDress) {
-          return setVerdict(
-            'reject',
-            'Sugerencia de Reconsideración — Fuera de Protocolo',
-            'Aunque el color puede armonizar con el entorno, un vestido corto o por arriba de la rodilla resulta demasiado informal para la etiqueta formal de Hacienda La Aurora.',
-            'Conserva esa gama de color si te favorece, pero elige un vestido largo hasta el tobillo o piso en gasa, seda o crepé, con tacón ancho ideal para el jardín.'
-          );
-        }
-
-        // 4. Prendas informales o vetadas (Caso C)
-        const hasInformal = /\b(jeans|mezclilla|tenis|sneakers|converse|vans|jordan|deportivo|short|bermuda|playera|camiseta|polo|guayabera|manga corta|sin saco|sin corbata|bota vaquera|botas vaqueras|chancla|huarache|crocs|sandalia de playa|casual|informal|sudadera|hoodie|gorra|leggings|mallas|hawaiana)\b/.test(q);
-        if (hasInformal) {
-          const rec = isMen
-            ? 'Reemplaza por un traje sastre completo en tono oscuro (azul marino, negro o gris oxford), camisa de manga larga, corbata o moño y zapato de vestir en piel.'
-            : 'Te recomendamos un vestido largo hasta el tobillo o piso en gasa, seda o crepé, con sandalias de tacón bloque o plataforma elegante para el jardín.';
-          return setVerdict(
-            'reject',
-            'Sugerencia de Reconsideración — Fuera de Protocolo',
-            'Estas prendas resultan demasiado informales para una recepción formal en el jardín de Hacienda La Aurora, donde se busca una etiqueta refinada de tarde-noche.',
-            rec
-          );
-        }
-
-        // 5. LISTA BLANCA OBLIGATORIA: Solo aprobar si realmente menciona una prenda formal reconocible
-        const hasRecognizedWomenGarment = /\b(vestido|jumpsuit|palazzo|enterizo|conjunto de gala|falda larga|vestimenta formal|gala|blusa de seda)\b/.test(q);
-        const hasRecognizedMenGarment = /\b(traje|smoking|esmoquin|frac|traje sastre)\b/.test(q);
-        if (!hasRecognizedWomenGarment && !hasRecognizedMenGarment) {
-          return setVerdict(
-            'observe',
-            'Detalle Insuficiente — Especificar Prenda',
-            'No identificamos una prenda de etiqueta formal en tu descripción. Recuerda que la recepción en el jardín de Hacienda La Aurora requiere vestimenta estrictamente formal.',
-            'Por favor indícanos prenda y color (ej. "Vestido largo verde olivo de gasa" para damas, o "Traje formal oscuro azul marino con camisa blanca" para caballeros).'
-          );
-        }
-
-        // 6. Caso B: Aprobado con Observaciones
-        const menLightSuit = isMen && /\b(gris claro|azul cielo|azul claro|celeste|cafe claro|caqui|kaki|lino|verde claro|claro|rosa|amarillo|naranja)\b/.test(q);
-        if (menLightSuit) {
-          return setVerdict(
-            'observe',
-            'Aprobado con Observaciones',
-            'El corte de traje es correcto, pero un tono claro resulta muy diurno frente al protocolo de Traje Formal Oscuro que evoluciona hacia la noche en la hacienda.',
-            'Te sugerimos optar por azul marino profundo, gris oxford o negro con camisa blanca y pañuelo de seda discreto.'
-          );
-        }
-
-        const isMidi = /\b(midi|media pierna|a la rodilla|debajo de la rodilla|abajo de la rodilla|tres cuartos)\b/.test(q);
-        if (isMidi) {
-          return setVerdict(
-            'observe',
-            'Aprobado con Observaciones',
-            'El color y la intención son sobrios, aunque para una boda formal en Hacienda La Aurora el largo ideal es hasta el tobillo o el piso.',
-            'Si puedes elegir un vestido largo fluido, lograrás mayor presencia; de mantener el midi, elévalo con sandalias de tacón ancho y joyería fina en oro viejo.'
-          );
-        }
-
-        const isStiletto = /\b(aguja|stiletto|tacon delgado|tacon fino)\b/.test(q);
-        if (isStiletto) {
-          return setVerdict(
-            'observe',
-            'Aprobado con Observaciones',
-            'Tu vestimenta cumple con la etiqueta formal, pero al celebrarse la recepción en el jardín de Hacienda La Aurora, un tacón de aguja puede enterrarse en el pasto.',
-            'Te recomendamos cambiar a tacón ancho/bloque, plataforma elegante o llevar protectores transparentes de tacón, además de una pashmina ligera para la noche.'
-          );
-        }
-
-        const isHeavyOrPale = /\b(terciopelo|lana gruesa|pastel|rosa palido|amarillo pastel|celeste palido|lila muy claro)\b/.test(q);
-        if (isHeavyOrPale) {
-          const isPale = /\b(pastel|palido|muy claro)\b/.test(q);
-          return setVerdict(
-            'observe',
-            'Aprobado con Observaciones',
-            isPale
-              ? 'Los tonos pastel muy pálidos corren el riesgo de verse casi blancos bajo el sol de las 5:00 PM o el flash nocturno.'
-              : 'La recepción inicia a las 5:00 PM en jardín, por lo que una tela muy gruesa puede resultar calurosa durante las primeras horas.',
-            isPale
-              ? 'Te sugerimos subir un punto la intensidad hacia verde olivo, esmeralda, azul zafiro o ciruela oscuro.'
-              : 'Te recomendamos una tela con caída más fresca (gasa, seda o crepé) y llevar un chal ligero para cuando refresque por la noche.'
-          );
-        }
-
-        // 7. Caso A: Aprobado con Distinción (solo tras pasar lista negra + lista blanca)
-        if (hasRecognizedMenGarment) {
-          return setVerdict(
-            'approved',
-            'Aprobado con Distinción',
-            'Elección impecable y sobria. Armoniza por completo con el protocolo de Traje Formal Oscuro y la atmósfera de tarde-noche en el jardín de Hacienda La Aurora.',
-            'Complementa con calzado formal de piel bien lustrado, camisa de manga larga nítida y un pañuelo de bolsillo en seda o mancuernillas en oro viejo.'
-          );
-        }
-
-        return setVerdict(
-          'approved',
-          'Aprobado con Distinción',
-          'Tu propuesta es refinada, respeta los tonos reservados y dialoga maravillosamente con la paleta natural y la arquitectura en jardín de Hacienda La Aurora.',
-          'Sugerimos acompañarlo con tacón ancho o plataforma elegante (ideal para el pasto), joyería delicada en oro viejo y una pashmina ligera para el fresco de la noche.'
-        );
-      }
-
-      document.getElementById('check-style-btn').addEventListener('click', evaluateStyle);
 
       /* 8. COPIAR CLABE */
       const copyClabeBtn = document.getElementById('copy-clabe-btn');
